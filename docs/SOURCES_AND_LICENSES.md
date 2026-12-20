@@ -21,5 +21,5 @@
 | 段階4 | AOSP `mkbootimg.py` / `avbtool.py` / `mkdtboimg.py` | Header v4・DTBO・AVB フッター作成 | Apache-2.0 | — |
 | 段階4 | BusyBox (`busybox-static 1.36.1`, Ubuntu 24.04) | 最小 initramfs ユーザーランド（Android なし） | **GPL-2.0** | Pyxel バイナリとは別プロセスで分離 |
 | 段階4 | 本リポジトリ内 `stage4-linux/pyxel-linux/` | `pyxel-core` v3.0.8 + `/dev/fb0` + `/dev/input/event*` 静的 ARM64 バイナリ | オリジナル（MIT、`pyxel-core` も MIT） | 段階2 と同じ `third_party/pyxel-core/`（ポート用パッチ適用済み）をそのまま再利用 |
-| 段階5 | 本リポジトリ内 `stage5-baremetal/` | ARM64 `#![no_std]` ベアメタル Pyxel（`DEFAULT_COLORS`・`FONT_DATA` は `kitao/pyxel` v3.0.8 より流用） | オリジナル（MIT）+ **MIT**（Pyxel 由来） | `third_party/pyxel-core/LICENSE` 保持 |
+| 段階5 | 本リポジトリ内 `stage5-baremetal/` | ARM64 `#![no_std]` ベアメタルの自作プログラム（Pyxel 本体は使わず、`DEFAULT_COLORS`・`FONT_DATA` だけ `kitao/pyxel` v3.0.8 より流用） | オリジナル（MIT）+ **MIT**（Pyxel 由来） | `third_party/pyxel-core/LICENSE` 保持 |
 | 段階5 | `libm` (`0.2`) | `no_std` 数値計算 | MIT OR Apache-2.0 | Cargo crates.io |
