@@ -1,4 +1,4 @@
-//! Bare-metal `#![no_std]` subset of Pyxel v3.0.8 rendering engine.
+//! Small bare-metal `#![no_std]` drawing module in the style of Pyxel v3.0.8 (not the Pyxel engine).
 //!
 //! Palette (`DEFAULT_COLORS`) and 4x6 bitmap font (`FONT_DATA`) are verbatim
 //! from `kitao/pyxel` v3.0.8 (`third_party/pyxel-core/src/settings.rs`, MIT License,
