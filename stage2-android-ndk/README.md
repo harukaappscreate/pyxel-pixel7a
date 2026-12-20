@@ -44,6 +44,6 @@ adb uninstall dev.haruka.pixel7a.pyxel.stage2
 - 本家差分: [../third_party/pyxel-core-port.patch](../third_party/pyxel-core-port.patch)
 
 ## 段階4・5に向けた学び
-- `platform/port.rs` の `pyxel_port_*` C ABI は Android 固有コードを含まないため、段階4（Linux DRM/simpledrm + ALSA 等）と段階5（ベアメタル フレームバッファ）でそのまま再利用できる。
+- `platform/port.rs` の `pyxel_port_*` C ABI は Android 固有コードを含まないため、段階4（`/dev/fb0` + `/dev/input`）でそのまま再利用した。段階5 は Pyxel 本体を載せていないので使っていない。
 - Rust の `cdylib` はリンク時のバージョン設定により静的リンクした C 側の JNI シンボルを隠すため、Rust 側で `#[no_mangle] pub extern "C"` ラッパーを置くのが確実。
 - AAudio の停止・破棄（`requestStop` / `close`）はコールバックと共有するミューテックスを保持せずに行う必要がある（デッドロック防止）。
