@@ -1,6 +1,6 @@
 # Pixel 7a で「上の層から下の層へ」降りていく Pyxel 3.0.8 移植
 
-Google Pixel 7a（コード名 `lynx` / Tensor G2 `gs201` / Mali-G710）1 台を使い、**Android アプリの層から 1 段ずつ下の層へ降り、最終的に OS なし（Linux も Android も通らず電源 ON からベアメタル起動）で Pyxel v3.0.8 を動かす**実験記録とソースコード一式です。
+Google Pixel 7a（コード名 `lynx` / Tensor G2 `gs201` / Mali-G710）1 台を使い、**Android アプリの層から 1 段ずつ下の層へ降りていった**実験記録とソースコード一式です。Pyxel v3.0.8 の本体（Rust コア）は、段階2（Android NDK）と段階4（Android なしの Linux）で動かしました。最後の段階5 は OS なし（Linux も Android も通らず、ブートローダーから直接起動）で、Pyxel のパレットとフォントを使った小さな自作の描画でジャンプゲームを動かしています（Pyxel 本体ではありません）。
 
 > **免責・非公式プロジェクト**
 > 本リポジトリは個人の非公式な取り組みであり、[Pyxel](https://github.com/kitao/pyxel) の作者（Takashi Kitao 氏）、Google、LineageOS とは一切関係ありません。実行はすべて自己責任で行ってください。
@@ -24,7 +24,7 @@ Google Pixel 7a（コード名 `lynx` / Tensor G2 `gs201` / Mali-G710）1 台を
 | **段階2** | Android NDK + Pyxel v3.0.8 Rust コア | EGL/OpenGL ES 3.0（Mali-G710, 9 倍整数スケール）・AAudio（BGM+効果音） | [stage2-android-ndk/README.md](stage2-android-ndk/README.md) |
 | **段階3** | root + 自作 GKI カーネル & 自作 LKM | `hello_lynx.ko`・`lynx_dev.ko`（`/dev/lynx_demo`）・`fastboot boot` 一時起動 | [stage3-kernel-module/README.md](stage3-kernel-module/README.md) |
 | **段階4** | Android なし・素のメインライン Linux | `simpledrm` `/dev/fb0`（`0xfac00000`）・Goodix タッチ + GPIO ボタン・無音 | [stage4-linux/README.md](stage4-linux/README.md) |
-| **段階5** | **OS なし・ベアメタル Pyxel（最終目標）** | `#![no_std]` ARM64 **54 KB**（LZ4 25 KB）・`NO OS EL2 T:3061 30FPS`・GPIO ボタン・無音 | [stage5-baremetal/README.md](stage5-baremetal/README.md) |
+| **段階5** | **OS なし・ベアメタル（最終目標）**：Pyxel のパレットとフォントを使った自作の描画（Pyxel 本体ではない） | `#![no_std]` ARM64 **54 KB**（LZ4 25 KB）・`NO OS EL2 T:3061 30FPS`・GPIO ボタン・無音 | [stage5-baremetal/README.md](stage5-baremetal/README.md) |
 
 ※ 段階5 で Slot B の `boot_b` から電源 ON 直接起動を確認した後、`fastboot --set-active=a` で Slot A の LineageOS 23.2 へ戻れることも実機で確認しました（[stage5-baremetal/evidence/stage5_rollback_to_lineageos.txt](stage5-baremetal/evidence/stage5_rollback_to_lineageos.txt)）。
 
