@@ -1,6 +1,8 @@
-# Stage 5: OS なしで Pyxel を起動する（ベアメタル）
+# Stage 5: OS なしで Pyxel 風のゲームを起動する（ベアメタル）
 
-Android も Linux も一切通らずに、Pixel 7a（`lynx` / Tensor G2 `gs201`）のブートローダー（ABL）から直接 ARM64 `#![no_std]` ベアメタル Pyxel v3.0.8 を起動し、画面表示・GPIO 物理ボタン操作・30 FPS 描画を達成した最終段階。
+Android も Linux も通らずに、Pixel 7a（`lynx` / Tensor G2 `gs201`）のブートローダー（ABL）から直接 ARM64 `#![no_std]` のプログラムを起動し、画面表示・GPIO 物理ボタン操作・30 FPS 描画まで確認した最終段階。
+
+> Pyxel 本体（`third_party/pyxel-core`）はここでは使っていません。Pyxel v3.0.8 から写したのは 16 色のパレット（`DEFAULT_COLORS`）と 4×6 のフォント（`FONT_DATA`）だけで、`cls`・`pset`・`rect`・`elli`・`tri`・`text` などの描画は [src/pyxel_nostd.rs](src/pyxel_nostd.rs) に自作しています。
 
 ## 成果物サイズ（`out/`）
 - `Image`（生 ARM64 ベアメタル実行体）: **55,000 B（54 KB）**（`0xa0000000..0xa0030000`、`total span = 192 KiB`）
