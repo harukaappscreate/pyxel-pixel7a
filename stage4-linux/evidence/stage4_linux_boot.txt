@@ -1,0 +1,194 @@
+=== CMD: uname -a ===
+uname -a
+Linux (none) 7.3.0-rc6-pyxel-stage4-g03ca262b00fe #1 SMP PREEMPT Sun Dec 20 17:46:02 JST 2026 aarch64 GNU/Linux
+~ # [6n
+
+=== CMD: cat /proc/cmdline ===
+cat /proc/cmdline
+fbcon=font:TER16x32 panic=10 clk_ignore_unused pd_ignore_unused rdinit=/init omamobile.ufs-probe clk_ignore_unused pd_ignore_unused printk.devkmsg=on bootconfig console=null exynos_drm.panel_name=sdc-s6e3fc5 tcpci_max77759.conf_sbu=0 ufs_pixel_fips140.fips_first_lba=86406 ufs_pixel_fips140.fips_last_lba=86917 ufs_pixel_fips140.fips_lu=0 ufs_pixel_fips140.use_hw_keys=true id_aa64mmfr1.vh=0  bootconfig
+~ # [6n
+
+=== CMD: ls -la /dev/fb* /dev/input/event* /dev/sd* 2>&1 ===
+ls -la /dev/fb* /dev/input/event* /dev/sd* 2>&1
+ls: /dev/sd*: No such file or directory
+crw-------    1 0        0          29,   0 Dec 20 08:56 /dev/fb0
+crw-------    1 0        0          13,  64 Jan  1  1970 /dev/input/event0
+crw-------    1 0        0          13,  65 Dec 20 08:52 /dev/input/event1
+~ # [6n
+
+=== CMD: ps ===
+ps
+PID   USER     COMMAND
+    1 0        {init} /bin/sh /init
+    2 0        [kthreadd]
+    3 0        [pool_workqueue_]
+    4 0        [kworker/R-rcu_g]
+    5 0        [kworker/R-sync_]
+    6 0        [kworker/R-kvfre]
+    7 0        [kworker/R-slub_]
+    8 0        [kworker/R-netns]
+    9 0        [kworker/0:0-rcu]
+   10 0        [kworker/0:1-eve]
+   11 0        [kworker/0:0H]
+   12 0        [kworker/u32:0-e]
+   13 0        [kworker/R-mm_pe]
+   14 0        [ksoftirqd/0]
+   15 0        [rcu_preempt]
+   16 0        [rcu_exp_par_gp_]
+   17 0        [rcu_exp_gp_kthr]
+   18 0        [migration/0]
+   19 0        [cpuhp/0]
+   20 0        [cpuhp/1]
+   21 0        [migration/1]
+   22 0        [ksoftirqd/1]
+   23 0        [kworker/1:0-eve]
+   24 0        [kworker/1:0H]
+   25 0        [cpuhp/2]
+   26 0        [migration/2]
+   27 0        [ksoftirqd/2]
+   28 0        [kworker/2:0-eve]
+   29 0        [kworker/2:0H]
+   30 0        [cpuhp/3]
+   31 0        [migration/3]
+   32 0        [ksoftirqd/3]
+   33 0        [kworker/3:0-eve]
+   34 0        [kworker/3:0H]
+   35 0        [cpuhp/4]
+   36 0        [migration/4]
+   37 0        [ksoftirqd/4]
+   38 0        [kworker/4:0-eve]
+   39 0        [kworker/4:0H]
+   40 0        [cpuhp/5]
+   41 0        [migration/5]
+   42 0        [ksoftirqd/5]
+   43 0        [kworker/5:0-eve]
+   44 0        [kworker/5:0H]
+   45 0        [cpuhp/6]
+   46 0        [migration/6]
+   47 0        [ksoftirqd/6]
+   48 0        [kworker/6:0-eve]
+   49 0        [kworker/6:0H]
+   50 0        [cpuhp/7]
+   51 0        [migration/7]
+   52 0        [ksoftirqd/7]
+   53 0        [kworker/7:0-dev]
+   54 0        [kworker/7:0H]
+   55 0        [kdevtmpfs]
+   56 0        [kworker/R-inet_]
+   57 0        [rcu_tasks_kthre]
+   58 0        [kauditd]
+   59 0        [kworker/u33:0]
+   60 0        [oom_reaper]
+   61 0        [kworker/R-write]
+   62 0        [kcompactd0]
+   63 0        [ksmd]
+   64 0        [khugepaged]
+   65 0        [kworker/R-bio_c]
+   66 0        [kworker/4:1-eve]
+   67 0        [kworker/R-kbloc]
+   68 0        [kworker/R-blkcg]
+   69 0        [kworker/R-kinte]
+   70 0        [kworker/u32:1-e]
+   71 0        [kworker/u32:2-a]
+   72 0        [kworker/u32:3]
+   73 0        [kworker/R-tpm_d]
+   74 0        [kworker/R-ata_s]
+   75 0        [kworker/R-edac-]
+   76 0        [kworker/R-devfr]
+   77 0        [watchdogd]
+   78 0        [kworker/R-quota]
+   79 0        [kworker/5:1-eve]
+   80 0        [kworker/1:1-eve]
+   81 0        [kworker/R-rpcio]
+   82 0        [kworker/R-xprti]
+   83 0        [kswapd0]
+   84 0        [kworker/R-nfsio]
+   85 0        [kworker/2:1-eve]
+   86 0        [kworker/R-acpi_]
+   87 0        [kworker/7:1-dev]
+   88 0        [kworker/7:2-dev]
+   89 0        [kworker/7:3-dev]
+   90 0        [kworker/7:4-dev]
+   91 0        [kworker/7:5-dev]
+   92 0        [kworker/7:6-mm_]
+   93 0        [kworker/7:7-dev]
+   94 0        [kworker/7:8-dev]
+   95 0        [kworker/7:9-dev]
+   96 0        [kworker/7:10-de]
+   97 0        [kworker/7:11-de]
+   98 0        [kworker/6:1-eve]
+   99 0        [kworker/7:12-de]
+  100 0        [kworker/7:13-de]
+  101 0        [kworker/7:14-de]
+  102 0        [kworker/7:15-rc]
+  103 0        [kworker/7:16-rc]
+  104 0        [kworker/7:17-rc]
+  105 0        [kworker/7:18-de]
+  106 0        [spi0]
+  107 0        [kworker/R-vfio-]
+  108 0        [kworker/R-uas]
+  109 0        [hwrng]
+  110 0        [kworker/R-mld]
+  111 0        [kworker/R-ipv6_]
+  112 0        [kworker/0:2-mm_]
+  113 0        [irq/99-s2mpg12-]
+  138 0        [irq/94-dwc3]
+  139 0        [kworker/3:1+eve]
+  145 0        {init} /bin/sh /init
+  146 0        /bin/sh --
+  147 0        [irq/104-goodix-]
+  148 0        {init} /bin/sh /init
+  149 0        /usr/bin/pyxel-linux
+  153 0        {ps} /bin/sh --
+~ # [6n
+
+=== CMD: cat /run/pyxel.log ===
+cat /run/pyxel.log
+pyxel-linux: /dev/fb0 ready 1080x2400 bpp=32 stride=4320 rgb_off=16/8/0
+pyxel-linux: title=Pyxel 3.0.8 Linux Stage 4
+pyxel-linux: AoC speaker audio unsupported on lynx mainline; running silent
+pyxel-linux: opened /dev/input/event0 (gpio-keys) touch=0 max=1080x2400
+pyxel-linux: opened /dev/input/event1 (Goodix Berlin Capacitive TouchScreen) touch=1 max=1079x2399
+pyxel-linux: first frame presented pyxel=160x120 fb=1080x2400 scale=9 pos=(480,0)
+pyxel-linux: input flags=0x2 (L=0 R=1 J=0)
+pyxel-linux: input flags=0x1 (L=1 R=0 J=0)
+pyxel-linux: input flags=0x5 (L=1 R=0 J=1)
+pyxel-linux: input flags=0x1 (L=1 R=0 J=0)
+pyxel-linux: input flags=0x2 (L=0 R=1 J=0)
+pyxel-linux: input flags=0x6 (L=0 R=1 J=1)
+pyxel-linux: input flags=0x2 (L=0 R=1 J=0)
+pyxel-linux: input flags=0x2 (L=0 R=1 J=0)
+pyxel-linux: input flags=0x2 (L=0 R=1 J=0)
+pyxel-linux: input flags=0x6 (L=0 R=1 J=1)
+pyxel-linux: input flags=0x5 (L=1 R=0 J=1)
+pyxel-linux: input flags=0x4 (L=0 R=0 J=1)
+pyxel-linux: input flags=0x1 (L=1 R=0 J=0)
+pyxel-linux: input flags=0x4 (L=0 R=0 J=1)
+pyxel-linux: input flags=0x1 (L=1 R=0 J=0)
+pyxel-linux: input flags=0x4 (L=0 R=0 J=1)
+pyxel-linux: input flags=0x1 (L=1 R=0 J=0)
+pyxel-linux: input flags=0x2 (L=0 R=1 J=0)
+pyxel-linux: input flags=0x2 (L=0 R=1 J=0)
+pyxel-linux: input flags=0x4 (L=0 R=0 J=1)
+~ # [6n
+
+=== CMD: dmesg | grep -iE "stage4|DECON|simple|fb0|goodix|gpio-keys|watchdog|dwc3|usb0|Input" | tail -n 60 ===
+dmesg | grep -iE "stage4|DECON|simple|fb0|goodix|gpio-keys|watchdog|dwc3|usb
+0|Input" | tail -n 60
+[    0.000000] Linux version 7.3.0-rc6-pyxel-stage4-g03ca262b00fe (<user>@<build-host>) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT Sun Dec 20 17:46:02 JST 2026
+[    0.108867] simple-framebuffer fac00000.framebuffer: [drm] preferring "memory-region" over "reg" property
+[    0.109093] [drm] Initialized simpledrm 1.0.0 for fac00000.framebuffer on minor 0
+[    0.294178] simple-framebuffer fac00000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.366767] s3c2410-wdt 10060000.watchdog: watchdog inactive, reset disabled, irq disabled
+[    0.366882] s3c2410-wdt 10070000.watchdog: watchdog inactive, reset disabled, irq disabled
+[    0.410699] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    0.419103] goodix-berlin-spi spi0.0: feedback delay set to default (0)
+[    0.422927] goodix-berlin-spi spi0.0: feedback delay set to default (0)
+[    0.437732] stage4-init: DECON0 TRIG_CON 0x1c240030: 0x00003070 -> 0x00003061
+[    0.438379] stage4-init: Kernel: Linux (none) 7.3.0-rc6-pyxel-stage4-g03ca262b00fe #1 SMP PREEMPT Sun Dec 20 17:46:02 JST 2026 aarch64 GNU/Linux
+[    0.439378] stage4-init: FB: crw-------    1 0        0          29,   0 Jan  1  1970 /dev/fb0
+[    0.440001] stage4-init: Input: /dev/input/event0
+[    0.500561] stage4-init: USB gadget up on 11210000.usb
+[    0.552033] input: Goodix Berlin Capacitive TouchScreen as /devices/platform/soc@0/10d100c0.usi/10d10000.spi/spi_master/spi0/spi0.0/input/input1
+[    2.504811] stage4-init: Launching /usr/bin/pyxel-linux
+~ # [6n

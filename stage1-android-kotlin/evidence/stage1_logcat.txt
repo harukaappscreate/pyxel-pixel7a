@@ -1,0 +1,10 @@
+--------- beginning of main
+12-20 16:42:50.399  4986  4986 I PyxelStage1: SurfaceView created 1080x2400
+12-20 16:42:50.399  4986  4986 I PyxelStage1: SurfaceView changed 1080x2400 format=4
+12-20 16:42:50.399  4986  5007 I PyxelStage1: AudioTrack started sampleRate=48000 bufferBytes=7696
+12-20 16:42:57.951  4986  4986 I PyxelStage1: Audio trigger freq=392.0Hz wave=TRIANGLE
+12-20 16:42:57.952  4986  4986 I PyxelStage1: Touch DOWN id=0 x=300 y=900 freq=392.0Hz wave=TRIANGLE count=1
+12-20 16:43:00.577  4986  4986 I PyxelStage1: Audio trigger freq=523.3Hz wave=TRIANGLE
+12-20 16:43:00.577  4986  4986 I PyxelStage1: Touch DOWN id=0 x=540 y=1300 freq=523.3Hz wave=TRIANGLE count=2
+12-20 16:43:02.969  4986  4986 I PyxelStage1: Audio trigger freq=659.3Hz wave=PULSE25
+12-20 16:43:02.970  4986  4986 I PyxelStage1: Touch DOWN id=0 x=780 y=1700 freq=659.3Hz wave=PULSE25 count=3

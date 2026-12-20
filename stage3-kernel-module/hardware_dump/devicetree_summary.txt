@@ -1,0 +1,146 @@
+=== MODEL/COMPAT ===
+GS201 LYNX MP 1.0 based on GS201 
+google,GS201 LYNX google,GS201 
+=== CHOSEN ===
+total 0
+drwxr-xr-x   4 root root   0 2026-12-20 16:36 .
+drwxr-xr-x 512 root root   0 2026-12-20 16:35 ..
+-r--r--r--   1 root root 986 2026-12-20 17:09 bootargs
+drwxr-xr-x   2 root root   0 2026-12-20 16:36 config
+-r--r--r--   1 root root   8 2026-12-20 17:09 kaslr-seed
+-r--r--r--   1 root root   4 2026-12-20 17:09 linux,initrd-end
+-r--r--r--   1 root root   4 2026-12-20 17:09 linux,initrd-start
+-r--r--r--   1 root root   7 2026-12-20 17:09 name
+-r--r--r--   1 root root   4 2026-12-20 17:09 phandle
+drwxr-xr-x   2 root root   0 2026-12-20 16:36 plat
+=== CHOSEN BOOTARGS ===
+clocksource=arch_sys_counter root=/dev/ram0 rw ramdisk_size=65536 firmware_class.path=/vendor/firmware reserve-fimc=0xffffff90f9fe0000 clk_ignore_unused loop.max_part=7 coherent_pool=4M no_console_suspend softlockup_panic=1 maxcpus=8 sysrq_always_enabled kasan_multi_shot ehld.noehld=1 kvm-arm.protected_modules=exynos-pd,pkvm_s2mpu fips140.load_sequential=1 exynos_drm.load_sequential=1 dyndbg="func alloc_contig_dump_pages +p" printk.devkmsg=on cma_sysfs.experimental=Y cgroup_disable=memory rcupdate.rcu_expedited=1 rcu_nocbs=all rcutree.enable_rcu_lazy stack_depot_disable=off page_pinner=on swiotlb=1024 cgroup.memory=nokmem disable_dma32=on rodata=on at24.write_timeout=100 log_buf_len=1024K android_arch_task_struct_size=512 bootconfig console=null exynos_drm.panel_name=sdc-s6e3fc5 tcpci_max77759.conf_sbu=0 ufs_pixel_fips140.fips_first_lba=86406 ufs_pixel_fips140.fips_last_lba=86917 ufs_pixel_fips140.fips_lu=0 ufs_pixel_fips140.use_hw_keys=true id_aa64mmfr1.vh=0  bootconfig 
+=== RESERVED-MEMORY ===
+#address-cells
+#size-cells
+abl@f8800000
+aoc@94000000
+bldr_log_reserved@fd800000
+cp_aoc_rmem
+cp_msi_rmem
+cp_rmem
+cp_rmem_1
+debug_kinfo_reserved@fd3fe000
+dss_log_reserved@fd3f0000
+ect_binary
+faceauth_tpu
+faimg
+famodel
+faprev
+farawimg
+gsa@90200000
+gxp_fw@98000000
+gxp_scratchpad@98400000
+header
+log_array_panic
+log_array_reset
+log_bcm
+log_itmon
+log_kevents
+log_preslcdump
+log_s2d
+log_slcdump
+mfc_fw
+name
+phandle
+pkvm_guest_firmware
+ramoops_mem@fd3ff000
+ranges
+sec_dram
+sec_pt
+seclog_mem
+suspend_diag_log_reserved@fd90c000
+tpu_ctx@91E00000
+tpu_fw@93000000
+tui
+vframe
+vscaler
+vstream
+wifi_region
+xhci_dma@97000000
+=== PANEL/DISP/TOUCH/FB ===
+/sys/firmware/devicetree/base/drmdsim@1C2C0000
+/sys/firmware/devicetree/base/drmdsim@1C2C0000/panel@0
+/sys/firmware/devicetree/base/drmdsim@1C2C0000/panel@0/touch
+/sys/firmware/devicetree/base/drmdsim@1C2C0000/panel@3
+/sys/firmware/devicetree/base/drmdsim@1C2C0000/panel@3/touch
+/sys/firmware/devicetree/base/drmdsim@1C2C0000/panel@1
+/sys/firmware/devicetree/base/drmdsim@1C2C0000/dsim,id
+/sys/firmware/devicetree/base/drmdsim@1C2C0000/panel@2
+/sys/firmware/devicetree/base/drmdsim@1C2C0000/panel@2/touch
+/sys/firmware/devicetree/base/drmdsim@1C2C0000/dsim_mode
+/sys/firmware/devicetree/base/dbgdev-pd-disp
+/sys/firmware/devicetree/base/drmdecon@1C242000
+/sys/firmware/devicetree/base/drmdecon@1C242000/decon,id
+/sys/firmware/devicetree/base/pinctrl@10840000/disp-te-pri-on
+/sys/firmware/devicetree/base/pinctrl@10840000/disp-te-sec-on
+/sys/firmware/devicetree/base/pinctrl@10840000/disp-te-pri-off
+/sys/firmware/devicetree/base/pinctrl@10840000/disp-te-sec-off
+/sys/firmware/devicetree/base/pinctrl@10840000/goodixfp_pins
+/sys/firmware/devicetree/base/disp-vddi
+/sys/firmware/devicetree/base/dsim_modes
+/sys/firmware/devicetree/base/dsim_modes/dsim-modes
+/sys/firmware/devicetree/base/drmdsim@1C2D0000
+/sys/firmware/devicetree/base/drmdsim@1C2D0000/dsim,id
+/sys/firmware/devicetree/base/drmdsim@1C2D0000/dsim_mode
+/sys/firmware/devicetree/base/disp-vddr_1
+/sys/firmware/devicetree/base/thermal-zones/disp_therm
+/sys/firmware/devicetree/base/disp-bl_en
+/sys/firmware/devicetree/base/pd-disp@18062280
+/sys/firmware/devicetree/base/drmdecon@1C241000
+/sys/firmware/devicetree/base/drmdecon@1C241000/decon,id
+/sys/firmware/devicetree/base/disp-vddr_en
+/sys/firmware/devicetree/base/exynos_devfreq/devfreq_disp@17000040
+/sys/firmware/devicetree/base/odm/goodixfp
+/sys/firmware/devicetree/base/odm/fps_touch_handler
+/sys/firmware/devicetree/base/mfc/support_afbc
+/sys/firmware/devicetree/base/mfc/display_err_type
+/sys/firmware/devicetree/base/disp_ss@1C221000
+/sys/firmware/devicetree/base/drmdecon@1C240000
+/sys/firmware/devicetree/base/drmdecon@1C240000/decon,id
+/sys/firmware/devicetree/base/disp-vddr_0
+/sys/firmware/devicetree/base/dphy_m4s4_dsim0@1C2E0000
+/sys/firmware/devicetree/base/__symbols__/disp_te_pri_off
+/sys/firmware/devicetree/base/__symbols__/disp_vddr_1
+/sys/firmware/devicetree/base/__symbols__/disp_bl_en
+/sys/firmware/devicetree/base/__symbols__/disp_vci
+/sys/firmware/devicetree/base/__symbols__/disp_te_sec_off
+/sys/firmware/devicetree/base/__symbols__/disp_vddi
+/sys/firmware/devicetree/base/__symbols__/dsim_modes
+/sys/firmware/devicetree/base/__symbols__/drmdsim1
+/sys/firmware/devicetree/base/__symbols__/mipi_phy_dsim0_m4m4
+/sys/firmware/devicetree/base/__symbols__/pd_disp
+/sys/firmware/devicetree/base/__symbols__/drmdecon1
+/sys/firmware/devicetree/base/__symbols__/disp_te_pri_on
+/sys/firmware/devicetree/base/__symbols__/disp_vddr_en
+/sys/firmware/devicetree/base/__symbols__/disp_vddr_0
+/sys/firmware/devicetree/base/__symbols__/disp_ss
+/sys/firmware/devicetree/base/__symbols__/disp_te_sec_on
+/sys/firmware/devicetree/base/__symbols__/drmdsim0
+/sys/firmware/devicetree/base/__symbols__/drmdecon2
+/sys/firmware/devicetree/base/__symbols__/disp_vddd
+/sys/firmware/devicetree/base/__symbols__/drmdecon0
+/sys/firmware/devicetree/base/exynos-dm@17000000/dm_domains/devfreq_disp
+/sys/firmware/devicetree/base/disp-vddd
+/sys/firmware/devicetree/base/disp-vci
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,reset-gpio
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,panel-max-x
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,sleep-enable
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goog,touch_offload_id
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,panel-height-mm
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,udfps-x
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,avdd-name
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,panel-max-p
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,irq-flags
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goog,display-resolution
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,panel-max-y
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,panel-max-w
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,iovdd-name
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,udfps-y
+/sys/firmware/devicetree/base/spi@10D10000/touchscreen@0/goodix,irq-gpio

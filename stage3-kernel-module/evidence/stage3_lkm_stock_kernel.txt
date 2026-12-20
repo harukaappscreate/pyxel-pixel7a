@@ -1,0 +1,40 @@
+# Stage 3 Step ①: Stock LineageOS 23.2 Kernel LKM Verification (2026-12-20)
+# Device: Pixel 7a (lynx), 6.1.145-android14-11-gedaaac4d5c85-ab16017558
+# Built with: AOSP kernel/common edaaac4d5c85 + Ubuntu clang-17.0.6
+
+=== hello_lynx.ko ===
+$ insmod /data/local/tmp/hello_lynx.ko msg="Pixel7a-Stage3-OK"
+$ lsmod | grep hello_lynx
+hello_lynx             20480  0
+$ rmmod hello_lynx
+$ dmesg | grep hello_lynx
+[ 2641.389899] hello_lynx: loaded on Pixel 7a (lynx)! msg=Pixel7a-Stage3-OK
+[ 2654.573114] hello_lynx: unloaded cleanly
+
+=== lynx_dev.ko ===
+$ insmod /data/local/tmp/lynx_dev.ko
+$ ls -la /dev/lynx_demo
+crw------- 1 root root 10,  87 2026-12-20 17:19 /dev/lynx_demo
+$ cat /dev/lynx_demo
+device=lynx_demo
+dt_model=GS201 LYNX MP 1.0 based on GS201
+dt_compatible=google,GS201 LYNX
+chosen_bootargs_len=986
+jiffies=4295558225
+note=(none)
+$ echo 'Stage3-Pixel7a-Demo' > /dev/lynx_demo
+$ cat /dev/lynx_demo
+device=lynx_demo
+dt_model=GS201 LYNX MP 1.0 based on GS201
+dt_compatible=google,GS201 LYNX
+chosen_bootargs_len=986
+jiffies=4295558227
+note=Stage3-Pixel7a-Demo
+$ rmmod lynx_dev
+$ ls /dev/lynx_demo
+ls: /dev/lynx_demo: No such file or directory
+removed OK
+$ dmesg | grep lynx_dev
+[ 2663.673249] lynx_dev: registered /dev/lynx_demo (model=GS201 LYNX MP 1.0 based on GS201, compat=google,GS201 LYNX, bootargs_len=986)
+[ 2663.719927] lynx_dev: note updated='Stage3-Pixel7a-Demo'
+[ 2663.763745] lynx_dev: unregistered /dev/lynx_demo

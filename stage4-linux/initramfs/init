@@ -1,0 +1,91 @@
+#!/bin/sh
+# Minimal Android-free initramfs /init for Pixel 7a (lynx) Stage 4.
+# No UFS drivers are compiled into this kernel; userdata and Slot A are untouched.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /run /tmp
+mount -t devpts devpts /dev/pts
+mount -t configfs configfs /sys/kernel/config
+mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /run
+
+log() {
+    echo "stage4-init: $*" > /dev/kmsg 2>/dev/null
+    echo "stage4-init: $*" > /dev/tty0 2>/dev/null
+}
+
+# Verify board compatible before writing DECON0 trigger register
+COMPAT=$(tr '\0' '\n' < /proc/device-tree/compatible 2>/dev/null | head -n 1)
+if [ "$COMPAT" = "google,gs201-lynx" ]; then
+    BEFORE=$(devmem 0x1c240030 32 2>/dev/null)
+    devmem 0x1c240030 32 0x3061 2>/dev/null
+    AFTER=$(devmem 0x1c240030 32 2>/dev/null)
+    log "DECON0 TRIG_CON 0x1c240030: $BEFORE -> $AFTER"
+else
+    log "SKIP DECON0 write: compatible='$COMPAT'"
+fi
+
+log "Kernel: $(uname -a)"
+log "FB: $(ls -l /dev/fb* 2>&1)"
+log "Input: $(ls /dev/input/event* 2>&1)"
+
+# USB composite gadget: CDC NCM (172.16.42.1/24) + CDC ACM serial root shell (ttyGS0)
+g=/sys/kernel/config/usb_gadget/g1
+mkdir -p $g/strings/0x409 $g/configs/c.1/strings/0x409
+echo 0x1d6b > $g/idVendor
+echo 0x0104 > $g/idProduct
+echo "Pixel7a-Pyxel" > $g/strings/0x409/manufacturer
+echo "Stage4 Linux" > $g/strings/0x409/product
+echo "lynx-stage4" > $g/strings/0x409/serialnumber
+echo "NCM+ACM" > $g/configs/c.1/strings/0x409/configuration
+mkdir -p $g/functions/ncm.usb0 $g/functions/acm.GS0
+ln -s $g/functions/ncm.usb0 $g/configs/c.1/
+ln -s $g/functions/acm.GS0 $g/configs/c.1/
+
+udc=""
+for i in $(seq 1 15); do
+    udc=$(ls /sys/class/udc 2>/dev/null | head -n 1)
+    [ -n "$udc" ] && break
+    sleep 0.5
+done
+if [ -n "$udc" ]; then
+    echo "$udc" > $g/UDC && log "USB gadget up on $udc"
+    ip link set lo up 2>/dev/null
+    for i in $(seq 1 10); do ip link show usb0 >/dev/null 2>&1 && break; sleep 0.5; done
+    ip addr add 172.16.42.1/24 dev usb0 2>/dev/null
+    ip link set usb0 up 2>/dev/null
+else
+    log "No UDC found"
+fi
+
+# Always keep a root serial shell available on /dev/ttyGS0 for inspection and reboot
+(
+    while true; do
+        if [ -e /dev/ttyGS0 ]; then
+            setsid getty -n -l /bin/sh 115200 ttyGS0 vt100
+        fi
+        sleep 1
+    done
+) &
+
+# Give framebuffer/touch drivers a moment to finish probing, then launch Pyxel
+sleep 2
+if [ -x /usr/bin/pyxel-linux ]; then
+    log "Launching /usr/bin/pyxel-linux"
+    (
+        while true; do
+            /usr/bin/pyxel-linux >> /run/pyxel.log 2>&1
+            log "pyxel-linux exited ($?), restarting in 2s"
+            sleep 2
+        done
+    ) &
+else
+    log "ERROR: /usr/bin/pyxel-linux missing"
+fi
+
+# Keep PID 1 alive with a fallback console shell on tty0
+while true; do
+    sleep 60
+done

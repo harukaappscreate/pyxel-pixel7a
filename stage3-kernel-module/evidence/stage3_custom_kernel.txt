@@ -1,0 +1,48 @@
+# Stage 3 Step ②: Self-Built Kernel Temporary Boot Verification (2026-12-20)
+# Device: Pixel 7a (lynx), current-slot: a, unlocked: yes
+
+=== Backup Pre-flight ===
+e8b8459ead7159d63e38589343758eb17d6de812ce48c160048c66515b44e6c4  stage3-kernel-module/backup/boot_a.img
+
+=== fastboot boot (NO flash) ===
+$ fastboot getvar current-slot
+current-slot: a
+$ fastboot getvar unlocked
+unlocked: yes
+$ fastboot boot stage3-kernel-module/out/boot_custom.img
+Sending 'boot.img' (16512 KB)                      OKAY [  0.380s]
+Booting                                            OKAY [  0.038s]
+Finished. Total time: 0.419s
+
+=== Running Self-Built Kernel (32s to ADB) ===
+$ adb shell uname -a
+Linux localhost 6.1.145-android14-11-gedaaac4d5c85-ab16017558+ #1 SMP PREEMPT Sun Dec 20 17:16:57 JST 2026 aarch64 Toybox
+$ adb shell cat /proc/version
+Linux version 6.1.145-android14-11-gedaaac4d5c85-ab16017558+ (<user>@<build-host>) (Ubuntu clang version 17.0.6 (9ubuntu1), Ubuntu LLD 17.0.6) #1 SMP PREEMPT Sun Dec 20 17:16:57 JST 2026
+
+Vendor modules loaded cleanly:
+cs40l26_i2c, goodix_brl_touch, google_wlan_mac, qrtr_mhi, cnss2, mhi, focal_touch, snd_soc_cs40l26, snd_soc_cs35l41_i2c, ...
+
+=== Custom LKMs on Self-Built Kernel ===
+$ insmod /data/local/tmp/hello_lynx.ko msg="CustomKernel-Stage3-OK"
+$ insmod /data/local/tmp/lynx_dev.ko
+$ cat /dev/lynx_demo
+device=lynx_demo
+dt_model=GS201 LYNX MP 1.0 based on GS201
+dt_compatible=google,GS201 LYNX
+chosen_bootargs_len=986
+jiffies=4294910156
+note=(none)
+$ echo 'CustomKernel-Demo' > /dev/lynx_demo
+$ cat /dev/lynx_demo
+note=CustomKernel-Demo
+$ rmmod lynx_dev && rmmod hello_lynx
+[   71.413890] hello_lynx: loaded on Pixel 7a (lynx)! msg=CustomKernel-Stage3-OK
+[   71.450295] lynx_dev: registered /dev/lynx_demo (model=GS201 LYNX MP 1.0 based on GS201, compat=google,GS201 LYNX, bootargs_len=986)
+[   71.474925] lynx_dev: note updated='CustomKernel-Demo'
+[   71.510431] lynx_dev: unregistered /dev/lynx_demo
+[   71.534965] hello_lynx: unloaded cleanly
+
+=== Automatic Rollback Verification (adb reboot) ===
+$ adb reboot && adb wait-for-device && adb shell uname -a
+Linux localhost 6.1.145-android14-11-gedaaac4d5c85-ab16017558 #1 SMP PREEMPT Tue Aug  4 16:45:08 UTC 2026 aarch64 Toybox

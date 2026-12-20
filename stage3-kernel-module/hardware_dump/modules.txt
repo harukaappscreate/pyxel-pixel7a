@@ -1,0 +1,324 @@
+Module                  Size  Used by
+cs40l26_i2c            20480  0 
+goodix_brl_touch      237568  0 
+wlan                10731520  0 
+google_wlan_mac        16384  0 [permanent]
+qrtr_mhi               20480  0 
+cnss_prealloc          20480  1 wlan
+cnss_nl                24576  1 wlan
+cnss2                 331776  1 wlan
+mhi                   126976  2 qrtr_mhi,cnss2
+cnss_plat_ipc_qmi_svc    32768  1 cnss2
+wlan_firmware_service    77824  1 cnss2,[permanent]
+qmi_helpers            28672  3 cnss2,cnss_plat_ipc_qmi_svc,wlan_firmware_service
+qrtr                   69632  19 qrtr_mhi
+cnss_utils             28672  2 wlan,google_wlan_mac
+focal_touch           307200  0 
+bbd_pps_gpio           20480  0 
+btpower                49152  2 
+snd_soc_cs40l26        36864  1 
+cs40l26_core          159744  2 cs40l26_i2c,snd_soc_cs40l26
+cl_dsp_core            40960  2 snd_soc_cs40l26,cs40l26_core
+snd_soc_cs35l41_i2c    20480  0 
+bigwave                61440  0 
+lwis                  290816  29 
+gxp                   413696  2 
+mali_kbase           1753088  352 
+mali_pixel             28672  3 mali_kbase
+fps_touch_handler      45056  0 
+goog_touch_interface   118784  2 goodix_brl_touch,fps_touch_handler
+janeiro               253952  4 gxp
+panel_common           20480  0 
+gs_panel              172032  0 
+hl7132                126976  0 
+rt9471_charger         45056  0 
+max77779_fwupdate      32768  0 
+ln8411                131072  0 
+max77779_pmic_i2c      20480  0 
+max77779_pmic_sgpio    20480  0 
+max77779_pmic_pinctrl    20480  0 
+max77779_pmic_irq      20480  0 
+max77779_i2cm_i2c      20480  0 
+max77779_i2cm          16384  1 max77779_i2cm_i2c
+max77779_sp_i2c        20480  0 
+max77779_sp            16384  1 max77779_sp_i2c
+max77779_fg_i2c        20480  0 
+max77779_vimon_i2c     24576  0 
+max77779_vimon         28672  2 max77779_fwupdate,max77779_vimon_i2c
+max77779_charger_i2c    20480  0 
+google_ccd             32768  0 
+google_dock            28672  0 
+pwm_exynos             24576  0 
+odpm_whi               45056  0 
+stmvl53l1             290816  1 lwis
+usb_f_etr_miu          20480  2 
+slg51002_core          24576  0 
+slg51000_core          24576  0 
+iovad_vendor_hooks     20480  0 [permanent]
+slg51002_regulator     24576  15 
+slg51000_regulator     20480  0 
+smra                   20480  0 [permanent]
+pinctrl_slg51002       20480  0 
+pinctrl_slg51000       20480  0 
+mac80211             1060864  0 
+cfg80211             1085440  2 wlan,mac80211
+nfc                   114688  0 
+mac802154             118784  0 
+ieee802154_socket      40960  0 
+ieee802154_6lowpan     28672  0 
+ieee802154            126976  3 mac802154,ieee802154_socket,ieee802154_6lowpan
+nhc_udp                20480  0 
+nhc_routing            20480  0 
+nhc_mobility           20480  0 
+nhc_ipv6               20480  0 
+nhc_hop                20480  0 
+nhc_fragment           20480  0 
+nhc_dest               20480  0 
+6lowpan                32768  8 ieee802154_6lowpan,nhc_udp,nhc_routing,nhc_mobility,nhc_ipv6,nhc_hop,nhc_fragment,nhc_dest
+diag                   20480  0 
+tipc                  380928  1 diag
+l2tp_ppp               45056  0 
+l2tp_core              69632  1 l2tp_ppp
+hidp                   53248  0 
+rfcomm                 90112  0 
+can_gw                 32768  0 
+can_bcm                32768  0 
+can_raw                40960  0 
+can                    32768  3 can_gw,can_bcm,can_raw
+8021q                  45056  0 
+btsdio                 20480  0 
+hci_uart               81920  0 
+btqca                  24576  1 hci_uart
+btbcm                  28672  1 hci_uart
+bluetooth             761856  6 hidp,rfcomm,btsdio,hci_uart,btqca,btbcm
+rfkill                 40960  4 btpower,cfg80211,nfc,bluetooth
+ftdi_sio               65536  0 
+usbserial              49152  1 ftdi_sio
+cdc_acm                40960  0 
+r8153_ecm              20480  0 
+aqc111                 32768  0 
+cdc_ncm                36864  0 
+cdc_eem                20480  0 
+cdc_ether              20480  2 r8153_ecm,cdc_ncm
+ax88179_178a           45056  0 
+asix                   53248  0 
+usbnet                 53248  7 r8153_ecm,aqc111,cdc_ncm,cdc_eem,cdc_ether,ax88179_178a,asix
+r8152                 155648  1 r8153_ecm
+rtl8150                24576  0 
+wwan                   45056  0 
+pptp                   40960  0 
+pppox                  24576  2 l2tp_ppp,pptp
+ppp_mppe               20480  0 
+ppp_deflate            20480  0 
+bsd_comp               20480  0 
+ppp_generic            73728  6 l2tp_ppp,pptp,pppox,ppp_mppe,ppp_deflate,bsd_comp
+slhc                   20480  1 ppp_generic
+slcan                  32768  0 
+vcan                   20480  0 
+can_dev                53248  2 slcan,vcan
+mii                    24576  4 ax88179_178a,asix,usbnet,r8152
+libarc4                20480  2 mac80211,ppp_mppe
+kheaders             4030464  0 
+gzvm                   65536  0 
+aoc_usb_driver         28672  0 
+aoc_alsa_dev           45056  6 
+aoc_alsa_dev_util     339968  9 aoc_usb_driver,aoc_alsa_dev
+panel_samsung_s6e3hc3_c10    40960  0 
+google_bcl            172032  2 mali_kbase,janeiro
+panel_samsung_s6e3fc3_p10    49152  0 
+aoc_uwb_platform_drv    20480  0 
+panel_samsung_s6e3fc3_l10    45056  0 
+panel_boe_nt37290      61440  0 
+panel_samsung_s6e3fc5    40960  0 
+panel_samsung_emul     24576  0 
+panel_samsung_s6e3fc3    36864  0 
+panel_samsung_s6e3hc2    40960  0 
+panel_samsung_s6e3hc3    49152  0 
+panel_samsung_s6e3hc4    53248  0 
+panel_samsung_sofef01    24576  0 
+ehld                   40960  0 
+exynos_drm_audio       32768  1 aoc_alsa_dev_util
+aoc_channel_dev        32768  8 
+cpif                  311296  30 
+aoc_control_dev        32768  0 
+aoc_char_dev           24576  8 
+aoc_tbn_service_dev    20480  0 
+exynos_coresight       28672  0 
+aoc_uwb_service_dev    20480  1 aoc_uwb_platform_drv
+exynos_coresight_etm    40960  1 usb_f_etr_miu
+max77759_charger      102400  1 google_bcl
+google_charger        131072  0 
+panel_samsung_drv     139264  12 goog_touch_interface,panel_samsung_s6e3hc3_c10,panel_samsung_s6e3fc3,panel_samsung_s6e3fc3_p10,panel_samsung_s6e3fc3_l10,panel_boe_nt37290,panel_samsung_s6e3fc5,panel_samsung_emul,panel_samsung_s6e3hc2,panel_samsung_s6e3hc3,panel_samsung_s6e3hc4,panel_samsung_sofef01
+pca9468               126976  0 
+google_cpm            118784  0 
+hardlockup_debug       24576  0 
+acpm_mbox_test         45056  0 
+aoc_core              135168  7 aoc_usb_driver,aoc_alsa_dev_util,aoc_channel_dev,aoc_control_dev,aoc_char_dev,aoc_tbn_service_dev,aoc_uwb_service_dev
+pcie_exynos_gs        110592  2 cnss2,cpif
+sjtag_driver           32768  3 ehld,exynos_coresight,exynos_coresight_etm
+g2d                   147456  6 
+gsa_gsc                36864  1 
+s3c2410_wdt            45056  3 hardlockup_debug
+max77779_fg           122880  3 max77779_fwupdate,max77779_fg_i2c,google_bcl
+max77729_pmic          53248  1 max77759_charger
+tcpci_max77759         73728  7 hl7132,ln8411,google_charger,pca9468,google_cpm
+rtc_s2mpg12            24576  1 
+ufs_exynos_gs         143360  0 
+s2mpg12_powermeter     28672  1 odpm_whi
+s2mpg12_regulator      36864  7 
+s2mpg1x_gpio           20480  6 
+zcomp_cpu              24576  0 
+zcomp_eh               20480  1 
+exynos_drm            614400  9 goog_touch_interface,panel_samsung_s6e3hc3_c10,panel_samsung_s6e3fc3_p10,panel_boe_nt37290,panel_samsung_s6e3hc3,panel_samsung_s6e3hc4,exynos_drm_audio,panel_samsung_drv
+exynos_mfc            974848  0 
+gsa                    49152  6 gxp,janeiro,aoc_core,sjtag_driver,gsa_gsc,ufs_exynos_gs
+bc_max77759            16384  1 tcpci_max77759
+smfc                   77824  2 
+bcm_dbg               106496  0 
+exynos_pm              24576  1 pcie_exynos_gs
+dbgcore_dump           24576  0 
+eh                     32768  1 zcomp_eh
+etm2dram               28672  1 s3c2410_wdt
+pixel_em               28672  0 
+exynos_adv_tracer_s2d    24576  0 
+google_battery        217088  0 
+s2mpg12_mfd            28672  22 odpm_whi,google_bcl,rtc_s2mpg12,s2mpg12_powermeter,s2mpg12_regulator,s2mpg1x_gpio
+google_dual_batt_gauge    45056  0 
+max1720x_battery      172032  2 max77759_charger,max77729_pmic
+max77779_charger       94208  4 max77779_fwupdate,max77779_charger_i2c,google_bcl,max77779_fg
+max77729_uic           24576  0 
+p9221                 204800  0 
+max777x9_contaminant    16384  1 tcpci_max77759
+exynos_acme            40960  0 
+pixel_reboot           20480  0 
+s2mpg13_powermeter     28672  1 odpm_whi
+samsung_iommu          49152  22 
+slc_acpm               24576  0 
+s2mpg13_spmic_thermal    24576  0 
+samsung_dma_heap       53248  192 aoc_core
+s2mpg13_regulator      36864  13 
+zram_gs                61440  4 zcomp_cpu,zcomp_eh
+exynos_devfreq         65536  3 acpm_mbox_test,g2d,exynos_drm
+snd_soc_cs35l41_spi    20480  2 
+acpm_flexpmu_dbg       28672  1 exynos_pm
+exynos_dm              36864  2 exynos_acme,exynos_devfreq
+usb_psy                24576  2 tcpci_max77759,bc_max77759
+exynos_adv_tracer      28672  6 ehld,sjtag_driver,bcm_dbg,dbgcore_dump,etm2dram,exynos_adv_tracer_s2d
+bts                    65536  9 bigwave,lwis,mali_kbase,janeiro,cpif,g2d,exynos_drm,exynos_mfc,smfc
+gs_thermal            188416  3 janeiro,pixel_em,exynos_acme
+debug_snapshot_debug_kinfo    20480  0 
+exynos_debug_test      32768  0 
+exynos_ecc_handler     20480  0 
+pixel_stat_mm          36864  4 mali_pixel,smra,zram_gs,samsung_dma_heap,[permanent]
+exynos_tty             77824  1 exynos_drm
+google_bms             81920  19 hl7132,max77779_fwupdate,ln8411,max77779_sp,google_ccd,google_dock,max77759_charger,google_charger,pca9468,google_cpm,max77779_fg,max77729_pmic,google_battery,google_dual_batt_gauge,max1720x_battery,max77779_charger,max77729_uic,p9221,pixel_reboot
+s2mpg13_mfd            28672  23 odpm_whi,google_bcl,s2mpg1x_gpio,s2mpg12_mfd,s2mpg13_powermeter,s2mpg13_spmic_thermal,s2mpg13_regulator
+gpu_cooling            36864  1 mali_kbase
+i2c_exynos5            28672  0 
+gs_governor_memlat     24576  0 
+keydebug               20480  1 exynos_adv_tracer_s2d
+itmon                  73728  8 bigwave,mali_kbase,aoc_core,pcie_exynos_gs,g2d,exynos_drm,exynos_mfc,bcm_dbg
+max77729_charger       28672  0 
+max77759_contaminant    16384  1 max777x9_contaminant
+max77779_contaminant    20480  1 max777x9_contaminant
+phy_exynos_mipi        20480  8 
+pcie_exynos_gs201_rc_cal    20480  1 pcie_exynos_gs
+phy_exynos_mipi_dsim    20480  1 
+power_stats            24576  0 
+trusty_virtio          28672  0 
+sbb_mux                36864  1 ufs_exynos_gs
+slc_pmon               20480  1 slc_acpm
+snd_soc_cs35l41        94208  2 snd_soc_cs35l41_i2c,snd_soc_cs35l41_spi
+st21nfc                32768  1 
+xhci_exynos            32768  1 aoc_usb_driver
+slc_dummy              20480  0 
+trusty_log             28672  1 
+trusty_ipc             81920  18 gsa,samsung_dma_heap
+trusty_test            20480  0 
+usbc_cooling_dev       20480  0 
+shm_ipc                28672  1 cpif
+exynos_pd_dbg          16384  0 [permanent]
+spi_s3c64xx            36864  0 
+samsung_dma            16384  2 exynos_drm_audio,spi_s3c64xx
+trusty_core            90112  5 samsung_dma_heap,trusty_virtio,trusty_log,trusty_ipc,trusty_test
+at24                   24576  1 
+arm_dsu_pmu            28672  0 
+audiometrics           36864  3 aoc_alsa_dev_util
+bcm47765               49152  3 
+cpif_page              20480  0 
+drm_display_helper    167936  1 gs_panel
+cp_thermal_zone        20480  0 
+debug_reboot           24576  0 
+exynos_cpuhp           20480  1 gs_thermal
+exynos_bcm_dbg_dump    16384  1 bcm_dbg
+exynos_pcie_iommu      36864  2 cpif,pcie_exynos_gs,[permanent]
+exynos_seclog          24576  0 
+goodixfp               32768  3 
+logbuffer              16384  24 btpower,hl7132,max77779_fwupdate,ln8411,cpif,google_charger,pca9468,google_cpm,pcie_exynos_gs,max77779_fg,max77729_pmic,tcpci_max77759,bc_max77759,google_battery,google_dual_batt_gauge,max1720x_battery,p9221,max777x9_contaminant,usb_psy,exynos_tty,google_bms,max77759_contaminant,max77779_contaminant,pcie_exynos_gs201_rc_cal
+gs_governor_utils      24576  1 gs_governor_memlat
+google_modemctl        16384  3 aoc_alsa_dev_util,google_bcl,cpif
+google_tcpci_shim      28672  1 tcpci_max77759
+gs_drm_connector       32768  3 goog_touch_interface,gs_panel,exynos_drm
+hardlockup_watchdog    24576  1 ehld
+heatmap                16384  3 focal_touch,goog_touch_interface
+i2c_acpm               20480  0 
+i2c_dev                36864  0 
+keycombo               20480  0 
+max77759_helper        16384  5 tcpci_max77759,bc_max77759,max777x9_contaminant,max77759_contaminant,max77779_contaminant
+mailbox_wc             20480  48 
+max20339               24576  0 
+max77779_pmic          16384  8 max77779_fwupdate,max77779_pmic_i2c,max77779_pmic_sgpio,max77779_pmic_pinctrl,max77779_pmic_irq,google_bcl,max77779_fg,max77779_charger
+pixel_boot_metrics     20480  0 
+pixel_stat_sysfs       16384  2 mali_pixel,pixel_stat_mm,[permanent]
+pixel_debug_test       36864  2 dbgcore_dump,exynos_debug_test
+pl330                  40960  1 samsung_dma
+s2mpg12_key            20480  0 
+pmic_class             16384  5 google_bcl,s2mpg12_powermeter,s2mpg12_regulator,s2mpg13_powermeter,s2mpg13_regulator,[permanent]
+samsung_iommu_group    20480  0 
+samsung_secure_iova    20480  1 samsung_dma_heap
+sg                     90112  3 
+slc_pt                 49152  7 bigwave,lwis,mali_pixel,acpm_mbox_test,exynos_mfc,slc_acpm,slc_dummy
+snd_soc_wm_adsp        73728  1 snd_soc_cs35l41
+st33spi                40960  0 
+spidev                 36864  0 
+softdog                20480  0 
+touch_bus_negotiator    24576  2 focal_touch,goog_touch_interface
+sscoredump             24576  16 
+st54spi                40960  0 
+sysrq_hook             16384  0 [permanent]
+touch_offload          28672  3 focal_touch,goog_touch_interface
+ufs_pixel_fips140      28672  1 ufs_exynos_gs
+usb_f_dm1              20480  0 
+usb_f_dm               20480  2 
+vh_cgroup              16384  0 [permanent]
+vh_mm                  32768  1 smra,[permanent]
+vh_fs                  16384  0 [permanent]
+vh_preemptirq_long     24576  0 [permanent]
+zsmalloc               40960  1 zram_gs
+vh_thermal             16384  1 gs_thermal,[permanent]
+fips140               258048  0 [permanent]
+pkvm_s2mpu             61440  3 eh,samsung_iommu
+exynos_pd              28672  4 mali_kbase,bcm_dbg,exynos_devfreq,power_stats
+clk_exynos_gs          57344  0 
+dwc3_exynos_usb        45056  4 aoc_usb_driver,exynos_drm,xhci_exynos,exynos_pd
+gvotable               49152  19 hl7132,max77779_fwupdate,ln8411,google_ccd,google_dock,google_bcl,max77759_charger,google_charger,pca9468,google_cpm,tcpci_max77759,google_battery,google_dual_batt_gauge,max77779_charger,p9221,usb_psy,max77729_charger,usbc_cooling_dev,dwc3_exynos_usb
+phy_exynos_usbdrd_super    86016  7 xhci_exynos,pkvm_s2mpu,exynos_pd,dwc3_exynos_usb
+exynos_pd_hsi0         16384  3 exynos_pd,dwc3_exynos_usb,phy_exynos_usbdrd_super
+exynos_pm_qos          36864  18 bigwave,lwis,gxp,mali_kbase,janeiro,google_bcl,cpif,pcie_exynos_gs,g2d,ufs_exynos_gs,exynos_drm,exynos_mfc,smfc,exynos_devfreq,bts,gs_thermal,gs_governor_memlat,dwc3_exynos_usb,[permanent]
+exynos_cpupm           32768  16 btpower,pwm_exynos,google_bcl,ehld,exynos_drm_audio,aoc_core,pcie_exynos_gs,ufs_exynos_gs,exynos_drm,exynos_acme,exynos_tty,i2c_exynos5,itmon,spi_s3c64xx,exynos_pd,dwc3_exynos_usb
+exynos_mct             24576  0 
+pinctrl_exynos_gs      53248  133 exynos_pm,exynos_cpupm
+pixel_metrics         278528  3 s2mpg13_spmic_thermal,gs_thermal,exynos_cpupm,[permanent]
+vh_sched             1548288  5 pixel_em,pixel_metrics,[permanent]
+cmupmucal            1515520  18 gxp,mali_kbase,janeiro,cpif,acpm_mbox_test,exynos_drm,bcm_dbg,exynos_pm,exynos_acme,exynos_devfreq,bts,gs_thermal,gpu_cooling,exynos_pd,clk_exynos_gs,exynos_pm_qos,exynos_cpupm,vh_sched,[permanent]
+gs_acpm                53248  16 ehld,hardlockup_debug,acpm_mbox_test,aoc_core,exynos_pm,s2mpg12_mfd,slc_acpm,exynos_devfreq,acpm_flexpmu_dbg,exynos_dm,gs_thermal,s2mpg13_mfd,power_stats,slc_pmon,exynos_cpupm,cmupmucal
+kernel_top             16384  2 keydebug,gs_acpm
+systrace               16384  11 goodix_brl_touch,cs40l26_core,mali_kbase,goog_touch_interface,exynos_mfc,exynos_acme,exynos_devfreq,exynos_dm,sbb_mux,pixel_metrics,gs_acpm
+ect_parser             61440  5 cpif,exynos_devfreq,gs_thermal,gpu_cooling,cmupmucal
+gs_chipid              24576  3 acpm_mbox_test,aoc_core,cmupmucal
+sched_tp              102400  1 vh_sched
+gs_perf_mon            32768  2 gs_governor_memlat,vh_sched
+dss                   106496  23 mali_kbase,ehld,exynos_coresight,hardlockup_debug,aoc_core,sjtag_driver,s3c2410_wdt,exynos_drm,exynos_mfc,bcm_dbg,dbgcore_dump,exynos_adv_tracer_s2d,exynos_acme,samsung_iommu,exynos_devfreq,exynos_dm,debug_snapshot_debug_kinfo,exynos_debug_test,exynos_ecc_handler,itmon,exynos_cpupm,cmupmucal,gs_acpm
+pixel_suspend_diag     20480  2 debug_snapshot_debug_kinfo,dss
+exynos_pmu_if          16384  15 mali_kbase,google_bcl,exynos_coresight,aoc_core,s3c2410_wdt,ufs_exynos_gs,exynos_pm,exynos_adv_tracer_s2d,exynos_adv_tracer,phy_exynos_mipi,phy_exynos_mipi_dsim,st21nfc,exynos_cpupm,pinctrl_exynos_gs,cmupmucal
+exynos_pd_el3          16384  7 pcie_exynos_gs,s3c2410_wdt,exynos_drm,pixel_reboot,phy_exynos_usbdrd_super,cmupmucal,exynos_pmu_if

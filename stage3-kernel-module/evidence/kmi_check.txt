@@ -1,0 +1,139 @@
+=== sample_vendor.ko modinfo ===
+filename:       stage3-kernel-module/hardware_dump/sample_vendor.ko
+description:    Driver for most I2C EEPROMs
+author:         David Brownell and Wolfram Sang
+license:        GPL
+vermagic:       6.1.145-android14-11-gedaaac4d5c85-abfe45c9e71b SMP preempt mod_unload modversions aarch64
+name:           at24
+intree:         Y
+scmversion:     gedaaac4d5c85
+depends:        
+alias:          acpi*:INT3499:*
+alias:          acpi*:TPF0001:*
+alias:          i2c:24c00
+alias:          i2c:24c01
+alias:          i2c:24cs01
+alias:          i2c:24c02
+alias:          i2c:24cs02
+alias:          i2c:24mac402
+alias:          i2c:24mac602
+alias:          i2c:spd
+alias:          i2c:24c02-vaio
+alias:          i2c:24c04
+alias:          i2c:24cs04
+alias:          i2c:24c08
+alias:          i2c:24cs08
+alias:          i2c:24c16
+alias:          i2c:24cs16
+alias:          i2c:24c32
+alias:          i2c:24cs32
+alias:          i2c:24c64
+alias:          i2c:24cs64
+alias:          i2c:24c128
+alias:          i2c:24c256
+alias:          i2c:24c512
+alias:          i2c:24c1024
+alias:          i2c:24c1025
+alias:          i2c:24c2048
+alias:          i2c:at24
+alias:          of:N*T*Catmel,24c00
+alias:          of:N*T*Catmel,24c00C*
+alias:          of:N*T*Catmel,24c01
+alias:          of:N*T*Catmel,24c01C*
+alias:          of:N*T*Catmel,24cs01
+alias:          of:N*T*Catmel,24cs01C*
+alias:          of:N*T*Catmel,24c02
+alias:          of:N*T*Catmel,24c02C*
+alias:          of:N*T*Catmel,24cs02
+alias:          of:N*T*Catmel,24cs02C*
+alias:          of:N*T*Catmel,24mac402
+alias:          of:N*T*Catmel,24mac402C*
+alias:          of:N*T*Catmel,24mac602
+alias:          of:N*T*Catmel,24mac602C*
+alias:          of:N*T*Catmel,spd
+alias:          of:N*T*Catmel,spdC*
+alias:          of:N*T*Catmel,24c04
+alias:          of:N*T*Catmel,24c04C*
+alias:          of:N*T*Catmel,24cs04
+alias:          of:N*T*Catmel,24cs04C*
+alias:          of:N*T*Catmel,24c08
+alias:          of:N*T*Catmel,24c08C*
+alias:          of:N*T*Catmel,24cs08
+alias:          of:N*T*Catmel,24cs08C*
+alias:          of:N*T*Catmel,24c16
+alias:          of:N*T*Catmel,24c16C*
+alias:          of:N*T*Catmel,24cs16
+alias:          of:N*T*Catmel,24cs16C*
+alias:          of:N*T*Catmel,24c32
+alias:          of:N*T*Catmel,24c32C*
+alias:          of:N*T*Catmel,24cs32
+alias:          of:N*T*Catmel,24cs32C*
+alias:          of:N*T*Catmel,24c64
+alias:          of:N*T*Catmel,24c64C*
+alias:          of:N*T*Catmel,24cs64
+alias:          of:N*T*Catmel,24cs64C*
+alias:          of:N*T*Catmel,24c128
+alias:          of:N*T*Catmel,24c128C*
+alias:          of:N*T*Catmel,24c256
+alias:          of:N*T*Catmel,24c256C*
+alias:          of:N*T*Catmel,24c512
+alias:          of:N*T*Catmel,24c512C*
+alias:          of:N*T*Catmel,24c1024
+alias:          of:N*T*Catmel,24c1024C*
+alias:          of:N*T*Catmel,24c1025
+alias:          of:N*T*Catmel,24c1025C*
+alias:          of:N*T*Catmel,24c2048
+alias:          of:N*T*Catmel,24c2048C*
+parm:           at24_write_timeout:Time (in ms) to try writes (default 25)
+parm:           write_timeout:uint
+parm:           at24_io_limit:Maximum bytes per I/O (default 128)
+parm:           io_limit:uint
+=== sample_vendor.ko modversions (key) ===
+0x92997ed8	_printk
+0xea759d7f	module_layout
+=== hello_lynx.ko modinfo ===
+filename:       ~/kernel/modules/hello_lynx/hello_lynx.ko
+license:        GPL
+author:         haruka_apps
+description:    Minimal dmesg test kernel module for Pixel 7a (lynx)
+version:        1.0
+vermagic:       6.1.145-android14-11-gedaaac4d5c85-ab16017558+ SMP preempt mod_unload modversions aarch64
+name:           hello_lynx
+depends:        
+srcversion:     8D59A2152BB4397DB02F9CB
+parm:           msg:Message printed to dmesg on load (charp)
+=== hello_lynx.ko modversions ===
+0x92997ed8	_printk
+0xbb183429	param_ops_charp
+0xea759d7f	module_layout
+=== lynx_dev.ko modinfo ===
+filename:       ~/kernel/modules/lynx_dev/lynx_dev.ko
+license:        GPL
+author:         haruka_apps
+description:    Safe Device Tree reader misc device for Pixel 7a (lynx)
+version:        1.0
+vermagic:       6.1.145-android14-11-gedaaac4d5c85-ab16017558+ SMP preempt mod_unload modversions aarch64
+name:           lynx_dev
+depends:        
+srcversion:     B8279FB5F8420374CC642E4
+=== lynx_dev.ko modversions (key) ===
+0x748c8ec0	of_find_node_opts_by_path
+0x000c9569	of_property_read_string
+0xa916b694	strnlen
+0xdd64e639	strscpy
+0x9da9550a	of_get_property
+0x06987aeb	misc_register
+0x92997ed8	_printk
+0xcbd4898c	fortify_panic
+0xc2c193d2	__stack_chk_fail
+0x94a9d12b	misc_deregister
+0xdcb764ad	memset
+0xd5977bfb	mutex_lock
+0x15ba50a6	jiffies
+0x96848186	scnprintf
+0xed55cabd	mutex_unlock
+0x9c81ceff	simple_read_from_buffer
+0x88db9f48	__check_object_size
+0x1348649e	alt_cb_patch_nops
+0x4b0a3f52	gic_nonsecure_priorities
+0x2be0c009	__arch_copy_from_user

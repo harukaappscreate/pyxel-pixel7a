@@ -1,0 +1,13 @@
+--------- beginning of main
+12-20 17:01:50.421  5320  5340 I PyxelStage2: Pyxel game thread started
+12-20 17:01:50.422  5320  5340 I PyxelStage2: Window title: Pyxel 3.0.8 Android NDK
+12-20 17:01:50.447  5320  5340 I PyxelStage2: AAudio started reqRate=22050 actualRate=22050 ch=1 burst=45 cap=705
+12-20 17:01:50.447  5320  5340 I PyxelStage2: Sounds initialized OK
+12-20 17:01:50.451  5320  5351 I PyxelStage2: AAudio first non-zero audio buffer filled (callback=1 frames=45)
+12-20 17:01:50.458  5320  5320 I PyxelStage2: Surface created 2400x1080
+12-20 17:01:50.458  5320  5320 I PyxelStage2: Surface changed 2400x1080
+12-20 17:01:50.492  5320  5340 I PyxelStage2: EGL/GLES3 initialized
+12-20 17:01:50.493  5320  5340 I PyxelStage2: EGL surface ready 2400x1080 renderer=Mali-G710
+12-20 17:01:50.495  5320  5340 I PyxelStage2: GLES3 first frame presented: pyxel=160x120 window=2400x1080 pos=(480,0) scale=9.00
+12-20 17:01:50.848  5320  5340 I PyxelStage2: Coin picked! score=10
+12-20 17:01:56.115  5320  5340 I PyxelStage2: Coin picked! score=20

@@ -1,0 +1,29 @@
+=== Stage 5 Phase ②: Zero-Flash RAM Boot (fastboot boot) ===
+Timestamp: 2026-12-20T18:14:12+09:00
+
+=== Device State (before boot) ===
+$ fastboot devices -l
+<DEVICE_SERIAL>         fastboot usb:17825792X
+
+$ fastboot getvar current-slot
+current-slot: b
+Finished. Total time: 0.018s
+
+$ fastboot getvar unlocked
+unlocked: yes
+Finished. Total time: 0.037s
+
+=== Image Metadata ===
+Path: stage5-baremetal/out/boot_baremetal.img
+Size: 32768 bytes (32 KB)
+SHA-256: 99ec58986b5add5779006e3e42420451dd5e1230c92bdedf29af702fb0b15eba
+
+=== Command & Output ===
+$ fastboot boot stage5-baremetal/out/boot_baremetal.img
+Sending 'boot.img' (32 KB)                         OKAY [  0.001s]
+Booting                                            OKAY [  0.037s]
+Finished. Total time: 0.039s
+
+=== Safety Confirmation ===
+- Zero flash operations performed (no fastboot flash, no slot switch, no bootloader change, no relock).
+- Slot A (LineageOS 23.2), Slot B (Stage 4 raw Linux), and userdata remain untouched.

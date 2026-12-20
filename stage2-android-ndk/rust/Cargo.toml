@@ -1,0 +1,19 @@
+[package]
+name = "pyxel_android_stage2"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "pyxel_android_stage2"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyxel-core = { path = "../../third_party/pyxel-core", features = ["platform_port"] }
+
+[build-dependencies]
+cc = "1"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"

@@ -1,0 +1,46 @@
+=== Stage 5 Phase ③: Flash boot_b for OS-Less Direct Power-On Boot ===
+Timestamp: 2026-12-20T18:30:21+09:00
+
+=== Pre-Flash Verification ===
+$ fastboot devices -l
+<DEVICE_SERIAL>         fastboot usb:17825792X
+
+$ fastboot getvar current-slot
+current-slot: b
+Finished. Total time: 0.000s
+
+$ fastboot getvar unlocked
+unlocked: yes
+Finished. Total time: 0.037s
+
+=== Image Metadata ===
+Path: stage5-baremetal/out/boot_b_baremetal.img
+Size: 67108864 bytes (64 MB)
+SHA-256: 69bee888f786081d594e9a5e1778f940e11a86c646a4b8b69f5ac58a540d3f40
+AVB Footer: SHA256_RSA4096, Rollback Index=1783209600 (<= stock 1788220800), Original image size=32768
+
+=== Flash & Reboot Commands ===
+$ fastboot flash boot_b stage5-baremetal/out/boot_b_baremetal.img
+Sending 'boot_b' (65536 KB)                        OKAY [  1.502s]
+Writing 'boot_b'                                   OKAY [  0.158s]
+Finished. Total time: 1.662s
+
+$ fastboot reboot
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+
+=== Safety Confirmation ===
+- Flashed ONLY boot_b (Slot B).
+- bootloader partition untouched; bootloader remains unlocked (no relock).
+- Slot A (LineageOS 23.2) and userdata remain 100% untouched.
+
+=== Rollback Commands ===
+# Restore LineageOS 23.2 (Slot A):
+fastboot --set-active=a
+fastboot reboot
+
+# Restore Stage 4 raw Linux (Slot B):
+fastboot flash boot_b stage4-linux/out/boot_b.img
+
+# Restore original Slot B backup:
+fastboot flash boot_b stage4-linux/backup_slot_b/boot_b.img

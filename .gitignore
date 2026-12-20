@@ -1,0 +1,30 @@
+# Quarantine folder for non-publishable files
+_to_delete/
+
+# Local IDE / OS / Gradle / Rust build state
+.gradle/
+.kotlin/
+**/build/
+**/target/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Binary images, modules, native libs, and signing keys
+*.img
+*.ko
+*.so
+*.apk
+*.aab
+*.pem
+*.key
+
+# Stage-specific build outputs and raw device dumps
+stage2-android-ndk/app/src/main/jniLibs/
+stage3-kernel-module/out/
+stage3-kernel-module/hardware_dump/sample_vendor.ko
+stage3-kernel-module/hardware_dump/dmesg*.txt
+stage3-kernel-module/hardware_dump/config.gz
+stage4-linux/out/
+stage5-baremetal/out/

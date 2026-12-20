@@ -1,0 +1,46 @@
+=== Stage 5 Phase ② (v2): Zero-Flash RAM Boot with Fixes & Color Checkpoints ===
+Timestamp: 2026-12-20T18:26:01+09:00
+
+=== Fixes Applied in v2 ===
+- Removed unused linked_list_allocator / ALLOCATOR.lock().init(...) (eliminated ldaxrb/stxrb spinlock before display init).
+- Removed unused 4 MiB heap section from linker.ld (total image span reduced to 0x30000 = 192 KiB).
+- Added Linux "MZ" code0 stub (0xfa405a4d) matching Stage 3/4 Image headers.
+- Added dc civac cache clean/invalidate after relocation and across _image_start.._stack_top before MMU enable.
+- Hardened EL2->EL1 drop for VHE-capable Tensor G2 (SCTLR_EL2 reset, HCR_EL2 + isb, CPTR_EL2=0x33ff, MDCR_EL2/HSTR_EL2/VTTBR_EL2=0, VBAR_EL2/EL1).
+- Added dsb st after framebuffer writes in hw.rs.
+- Added early color-band checkpoints (RED/ORANGE/YELLOW/GREEN/CYAN) + 2KB-aligned _vectors MAGENTA fault handler.
+
+=== Static Verification ===
+_image_start = 0xa0000000 (mod 4096 = 0)
+_start       = 0xa0000040
+_vectors     = 0xa0000800 (mod 2048 = 0)
+rust_main    = 0xa0001d90
+_copy_end    = 0xa000d6e0 (mod 16 = 0)
+L1_TABLE     = 0xa000e000 (mod 4096 = 0)
+L2_TABLE     = 0xa000f000 (mod 4096 = 0)
+_bss_end     = 0xa0010000
+_stack_top   = 0xa0030000
+_image_end   = 0xa0030000 (mod 4096 = 0, total span 0x30000 bytes)
+ldaxr/stxr check: ZERO ldaxr/stxr instructions!
+Image: file_sz=55000 code0=0xfa405a4d code1=0x1400000f (is_B=True) text_off=0 header_img_sz=0x30000 flags=0xa magic=b'ARMd'
+Image.lz4: file_sz=25543 magic=02214c18
+AVB (boot_b_baremetal.img): SHA256_RSA4096, Rollback Index=1783209600 (<= 1788220800), Original image size=32768
+
+=== Device State (before boot) ===
+$ fastboot devices -l
+<DEVICE_SERIAL>         fastboot usb:17825792X
+
+=== Image Metadata ===
+Path: stage5-baremetal/out/boot_baremetal.img
+Size: 32768 bytes (32 KB)
+SHA-256: 298725510ff0ee1f7e3cdbd5b369c69974b1ca47a6289f5c17162368f4e77ced
+
+=== Command & Output ===
+$ fastboot boot stage5-baremetal/out/boot_baremetal.img
+Sending 'boot.img' (32 KB)                         OKAY [  0.001s]
+Booting                                            OKAY [  0.038s]
+Finished. Total time: 0.039s
+
+=== Safety Confirmation ===
+- Zero flash operations performed (no fastboot flash, no slot switch, no bootloader change, no relock).
+- Slot A (LineageOS 23.2), Slot B (Stage 4 raw Linux), and userdata remain untouched.

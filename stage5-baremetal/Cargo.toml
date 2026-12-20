@@ -1,0 +1,19 @@
+[package]
+name = "pyxel-baremetal"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "pyxel-baremetal"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+libm = "0.2"
+
+[profile.release]
+opt-level = 3
+panic = "abort"
+lto = true
+codegen-units = 1
